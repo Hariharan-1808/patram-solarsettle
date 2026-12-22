@@ -1,0 +1,402 @@
+[
+  {
+    "id": "P01",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Aravind Subramanian",
+    "consumerNo": "041092837461",
+    "sanctionedKw": 4,
+    "installedKw": 3,
+    "gstin": "33AAACC4128F1Z8",
+    "ifsc": "SBIN0004821",
+    "tariff": "Domestic (Residential) LT-IA",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P01/P01_d1_discom_bill.pdf",
+      "d2": "dataset/P01/P01_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P01/P01_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P02",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Priya Deshmukh",
+    "consumerNo": "170048291045",
+    "sanctionedKw": 3,
+    "installedKw": 2,
+    "gstin": "27AABCS8821K1Z1",
+    "ifsc": "HDFC0001204",
+    "tariff": "LT-1B Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P02/P02_d1_discom_bill.pdf",
+      "d2": "dataset/P02/P02_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P02/P02_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P03",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Nandini Rao",
+    "consumerNo": "551920483712",
+    "sanctionedKw": 2,
+    "installedKw": 1.5,
+    "gstin": "29AAACD5190M1Z9",
+    "ifsc": "ICIC0000391",
+    "tariff": "LT-2(a) Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P03/P03_d1_discom_bill.pdf",
+      "d2": "dataset/P03/P03_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P03/P03_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P04",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Harshvardhan Patel",
+    "consumerNo": "290184756201",
+    "sanctionedKw": 4,
+    "installedKw": 3.5,
+    "gstin": "24AAACS7714R1ZW",
+    "ifsc": "BARB0SATELL",
+    "tariff": "RGP Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P04/P04_d1_discom_bill.pdf",
+      "d2": "dataset/P04/P04_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P04/P04_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P05",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Ananya Verma",
+    "consumerNo": "782910465281",
+    "sanctionedKw": 2.5,
+    "installedKw": 2,
+    "gstin": "09AABCG2291L1ZD",
+    "ifsc": "PUNB0142800",
+    "tariff": "LMV-1 Domestic (घरेलू)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P05/P05_d1_discom_bill.pdf",
+      "d2": "dataset/P05/P05_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P05/P05_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P06",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Gurpreet Singh Gill",
+    "consumerNo": "300491827364",
+    "sanctionedKw": 3,
+    "installedKw": 3,
+    "gstin": "03AAACS3309D1Z2",
+    "ifsc": "CNRB0002914",
+    "tariff": "DS Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P06/P06_d1_discom_bill.pdf",
+      "d2": "dataset/P06/P06_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P06/P06_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P07",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Rohan Malhotra",
+    "consumerNo": "150928374610",
+    "sanctionedKw": 3,
+    "installedKw": 2,
+    "gstin": "07AAACI6021H1ZX",
+    "ifsc": "UTIB0000812",
+    "tariff": "Domestic (Residential) Single Point",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "skew_shadow",
+    "files": {
+      "d1": "dataset/P07/P07_d1_discom_bill.pdf",
+      "d2": "dataset/P07/P07_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P07/P07_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P08",
+    "expectedOutcome": "APPROVE",
+    "consumerName": "Debashish Chatterjee",
+    "consumerNo": "400291837465",
+    "sanctionedKw": 4,
+    "installedKw": 3,
+    "gstin": "19AABCB4418N1ZG",
+    "ifsc": "IDIB000S104",
+    "tariff": "Domestic (Urban) LT",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "handwritten",
+    "visualEffect": "photocopy",
+    "files": {
+      "d1": "dataset/P08/P08_d1_discom_bill.pdf",
+      "d2": "dataset/P08/P08_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P08/P08_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P09",
+    "expectedOutcome": "FLAG",
+    "consumerName": "S. Meenakshi",
+    "consumerNo": "059182736450",
+    "sanctionedKw": 3,
+    "installedKw": 2,
+    "gstin": "33AABCV9012P1Z2",
+    "ifsc": "IDIB000M021",
+    "tariff": "Domestic (Residential) LT-IA",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P09/P09_d1_discom_bill.pdf",
+      "d2": "dataset/P09/P09_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P09/P09_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P10",
+    "expectedOutcome": "FLAG",
+    "consumerName": "Mahendra Singh Rathore",
+    "consumerNo": "210948573620",
+    "sanctionedKw": 3.5,
+    "installedKw": 3,
+    "gstin": "08AAACT7182B1ZG",
+    "ifsc": "SBIN0031092",
+    "tariff": "Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": false,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P10/P10_d1_discom_bill.pdf",
+      "d2": "dataset/P10/P10_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P10/P10_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P11",
+    "expectedOutcome": "FLAG",
+    "consumerName": "Kavitha Reddy",
+    "consumerNo": "810293847512",
+    "sanctionedKw": 3,
+    "installedKw": 2,
+    "gstin": "36AAACD8843F1ZN",
+    "ifsc": "UBIN0814291",
+    "tariff": "LT-I(B) Domestic",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "none",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P11/P11_d1_discom_bill.pdf",
+      "d2": "dataset/P11/P11_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P11/P11_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P12",
+    "expectedOutcome": "FLAG",
+    "consumerName": "Thomas Varghese Kurian",
+    "consumerNo": "115672839401",
+    "sanctionedKw": 5,
+    "installedKw": 4.5,
+    "gstin": "32AABCM5193Q1Z1",
+    "ifsc": "FDRL0001048",
+    "tariff": "LT-1A Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P12/P12_d1_discom_bill.pdf",
+      "d2": "dataset/P12/P12_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P12/P12_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P13",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Sandeep Kulkarni",
+    "consumerNo": "420193847562",
+    "sanctionedKw": 3,
+    "installedKw": 3,
+    "gstin": "27AAACV4410G1ZN",
+    "ifsc": "MAHB0000412",
+    "tariff": "LT-1B Domestic (Residential)",
+    "dcrCompliant": false,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P13/P13_d1_discom_bill.pdf",
+      "d2": "dataset/P13/P13_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P13/P13_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P14",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Chetan Gowda",
+    "consumerNo": "620194857361",
+    "sanctionedKw": 3,
+    "installedKw": 5,
+    "gstin": "29AAACK7712M1Z6",
+    "ifsc": "CNRB0001824",
+    "tariff": "LT-2(a) Domestic",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P14/P14_d1_discom_bill.pdf",
+      "d2": "dataset/P14/P14_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P14/P14_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P15",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Muruganandam K",
+    "consumerNo": "091827364511",
+    "sanctionedKw": 5,
+    "installedKw": 3,
+    "gstin": "33AAACK9011C1Z6",
+    "ifsc": "KVBL0001241",
+    "tariff": "LT-V Commercial Shop",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P15/P15_d1_discom_bill.pdf",
+      "d2": "dataset/P15/P15_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P15/P15_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P16",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Bhavna Mehta",
+    "consumerNo": "240918273645",
+    "sanctionedKw": 3,
+    "installedKw": 2,
+    "gstin": "24AAACN3182E1Z1",
+    "ifsc": "HDFC0000249",
+    "tariff": "RGP Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P16/P16_d1_discom_bill.pdf",
+      "d2": "dataset/P16/P16_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P16/P16_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P17",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Alok Tiwari",
+    "consumerNo": "910283746519",
+    "sanctionedKw": 3,
+    "installedKw": 2.5,
+    "gstin": "09AAACA6104J1ZW",
+    "ifsc": "SBIN1004821",
+    "tariff": "LMV-1 Domestic (घरेलू)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P17/P17_d1_discom_bill.pdf",
+      "d2": "dataset/P17/P17_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P17/P17_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P18",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Rajesh Kumar Sharma",
+    "consumerNo": "100829374651",
+    "sanctionedKw": 3,
+    "installedKw": 3,
+    "gstin": "07AAACY5019K1Z6",
+    "ifsc": "ICIC0000182",
+    "tariff": "Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P18/P18_d1_discom_bill.pdf",
+      "d2": "dataset/P18/P18_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P18/P18_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P19",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Harpreet Kaur Sandhu",
+    "consumerNo": "300458291044",
+    "sanctionedKw": 4,
+    "installedKw": 3,
+    "gstin": "03AAACP8491H1ZC",
+    "ifsc": "PUNB0041900",
+    "tariff": "DS Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "stamp",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P19/P19_d1_discom_bill.pdf",
+      "d2": "dataset/P19/P19_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P19/P19_d3_cancelled_cheque.pdf"
+    }
+  },
+  {
+    "id": "P20",
+    "expectedOutcome": "FAIL",
+    "consumerName": "Siddharth Nair",
+    "consumerNo": "551988442211",
+    "sanctionedKw": 3,
+    "installedKw": 2,
+    "gstin": "29AAACD5190M1Z9",
+    "ifsc": "HDFC0001829",
+    "tariff": "LT-2(a) Domestic (Residential)",
+    "dcrCompliant": true,
+    "stampPresent": true,
+    "cancelledMode": "decoy_receipt",
+    "visualEffect": "clean",
+    "files": {
+      "d1": "dataset/P20/P20_d1_discom_bill.pdf",
+      "d2": "dataset/P20/P20_d2_dcr_commissioning.pdf",
+      "d3": "dataset/P20/P20_d3_store_receipt_decoy.pdf"
+    }
+  }
+]

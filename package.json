@@ -1,0 +1,13 @@
+{
+  "name": "patram-solarsettle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PM Surya Ghar Rooftop Solar Subsidy & Net-Metering Audit benchmark for BharatGen Patram 1.5 Playground",
+  "scripts": {
+    "generate": "node scripts/generate-dataset.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

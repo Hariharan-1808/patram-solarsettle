@@ -1,0 +1,377 @@
+{
+  "id": "slr7pmsg",
+  "name": "SolarSettle - PM Surya Ghar Audit",
+  "version": 2,
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "DISCOM Electricity Bill",
+      "after": [],
+      "type": "document",
+      "expected": "Indian domestic electricity bill from a state DISCOM showing consumer name, consumer number, tariff category, sanctioned load kW, and bill date",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "DISCOM Electricity Bill"
+    },
+    {
+      "id": "d2",
+      "title": "DCR & Commissioning Packet",
+      "after": [
+        "d1"
+      ],
+      "type": "document",
+      "expected": "Two-page rooftop solar packet: Page 1 MNRE DCR Certificate (with Vendor GSTIN, kWp, Made-in-India declaration) and Page 2 DISCOM Net-Metering Commissioning Report (with engineer signature and stamp)",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "DCR & Commissioning Packet"
+    },
+    {
+      "id": "d3",
+      "title": "Cancelled Bank Cheque",
+      "after": [
+        "d2"
+      ],
+      "type": "document",
+      "expected": "Indian bank cheque marked CANCELLED showing payee account holder name, 11-character IFSC code, and account number",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Cancelled Bank Cheque"
+    },
+    {
+      "id": "e1",
+      "title": "From DISCOM Bill",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "consumer_name",
+          "kind": "str",
+          "hint": "Registered consumer full name in English script only (omit Hindi/regional text in parentheses)"
+        },
+        {
+          "key": "consumer_number",
+          "kind": "code",
+          "hint": "10-12 digit Consumer No. / CA Number (digits and letters only, no spaces)"
+        },
+        {
+          "key": "discom_name",
+          "kind": "str",
+          "hint": "Name or acronym of the electricity utility / DISCOM"
+        },
+        {
+          "key": "tariff_category",
+          "kind": "str",
+          "hint": "Exact tariff category printed on the bill, e.g. Domestic (Residential) or LT-V Commercial Shop"
+        },
+        {
+          "key": "sanctioned_load_kw",
+          "kind": "num",
+          "hint": "Sanctioned load / contract demand number in kW (numeric value only)"
+        },
+        {
+          "key": "bill_date",
+          "kind": "date",
+          "hint": "Bill date in DD/MM/YYYY"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "From DCR & Commissioning",
+      "after": [
+        "d2"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "applicant_name",
+          "kind": "str",
+          "hint": "Applicant / homeowner full name on Page 2 Commissioning Report"
+        },
+        {
+          "key": "consumer_number",
+          "kind": "code",
+          "hint": "DISCOM Consumer / CA Number printed on Page 2 Commissioning Report"
+        },
+        {
+          "key": "vendor_gstin",
+          "kind": "code",
+          "hint": "15-character Solar EPC Vendor GSTIN printed on Page 1 DCR Certificate"
+        },
+        {
+          "key": "installed_kw",
+          "kind": "num",
+          "hint": "Total installed solar PV capacity number in kWp (numeric value only)"
+        },
+        {
+          "key": "dcr_domestic_compliant",
+          "kind": "bool",
+          "hint": "true ONLY if Page 1 DCR Certificate explicitly declares solar PV cells and modules are Made in India / DCR Compliant; false if Imported or Non-DCR"
+        },
+        {
+          "key": "commissioning_date",
+          "kind": "date",
+          "hint": "Net-metering inspection / commissioning date on Page 2 in DD/MM/YYYY"
+        },
+        {
+          "key": "engineer_stamp_present",
+          "kind": "bool",
+          "hint": "true if Page 2 shows a DISCOM engineer signature or official stamp/seal; false if the signature/seal box is empty"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "e3",
+      "title": "From Cancelled Cheque",
+      "after": [
+        "d3"
+      ],
+      "type": "extract",
+      "doc": "d3",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "account_holder_name",
+          "kind": "str",
+          "hint": "Person name printed under ACCOUNT HOLDER NAME at the bottom-right above Authorised Signatory (empty if document is not a bank cheque; ignore PAY line)"
+        },
+        {
+          "key": "ifsc_code",
+          "kind": "code",
+          "hint": "11-character Indian bank IFSC code printed on the cheque (empty if document is not a bank cheque)"
+        },
+        {
+          "key": "account_number",
+          "kind": "code",
+          "hint": "Bank account number printed on the cheque (empty if not a bank cheque)"
+        },
+        {
+          "key": "cancelled_marked",
+          "kind": "bool",
+          "hint": "true if the word CANCELLED is stamped or handwritten across the cheque; false otherwise"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "PM Surya Ghar Policy Checks",
+      "after": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "r_tariff",
+          "field": "e1.tariff_category",
+          "op": "contains",
+          "value": "Domestic",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r_dcr",
+          "field": "e2.dcr_domestic_compliant",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r_cap_pos",
+          "field": "e2.installed_kw",
+          "op": "at_least",
+          "value": "0.5",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r_cap_max",
+          "field": "e2.installed_kw",
+          "op": "at_most",
+          "value": "",
+          "value2": "",
+          "other": "e1.sanctioned_load_kw",
+          "severity": "fail"
+        },
+        {
+          "id": "r_ca_match",
+          "field": "e1.consumer_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.consumer_number",
+          "severity": "fail"
+        },
+        {
+          "id": "r_gstin",
+          "field": "e2.vendor_gstin",
+          "op": "valid",
+          "value": "gstin",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r_ifsc_present",
+          "field": "e3.ifsc_code",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r_ifsc_valid",
+          "field": "e3.ifsc_code",
+          "op": "valid",
+          "value": "ifsc",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r_payee_hard",
+          "field": "e1.consumer_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "45",
+          "other": "e3.account_holder_name",
+          "severity": "fail"
+        },
+        {
+          "id": "r_payee_soft",
+          "field": "e1.consumer_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "90",
+          "other": "e3.account_holder_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r_app_soft",
+          "field": "e1.consumer_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "85",
+          "other": "e2.applicant_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r_date_order",
+          "field": "e1.bill_date",
+          "op": "before",
+          "value": "",
+          "value2": "",
+          "other": "e2.commissioning_date",
+          "severity": "flag"
+        },
+        {
+          "id": "r_stamp",
+          "field": "e2.engineer_stamp_present",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r_cancelled",
+          "field": "e3.cancelled_marked",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r_audit_tier",
+          "field": "",
+          "op": "not_equals",
+          "value": "High",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(e2.installed_kw >= 4, \"High\", \"Standard\")",
+          "key": "audit_tier",
+          "label": "Senior Field Audit required when installed_kw >= 4 kW"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Subsidy Officer Review",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "Verify any flagged checks (name initial differences, missing DISCOM engineer seal, or unmarked cancelled cheque). Approve clean subsidies or reject non-compliant claims.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "Senior DISCOM Field Audit",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "High-capacity install (>= 4 kW): confirm net-meter export reading and ALMM DCR serial numbers before releasing capped Rs. 78,000 subsidy.",
+      "editable": true,
+      "when": {
+        "block": "",
+        "mode": "all",
+        "items": [
+          {
+            "block": "c1",
+            "field": "audit_tier",
+            "op": "equals",
+            "value": "High"
+          },
+          {
+            "block": "r1",
+            "field": "outcome",
+            "op": "not_equals",
+            "value": "reject"
+          }
+        ]
+      }
+    }
+  ],
+  "real": [
+    "Verify vendor MNRE ALMM & DCR module serial numbers against the MNRE DCR Registry API",
+    "Validate Consumer CA Number & sanctioned load directly with State DISCOM portal (NSWS / DISCOM API)",
+    "Perform NPCI Aadhaar-Bridge / Bank IFSC penny-drop verification before DBT subsidy disbursement",
+    "Check duplicate subsidy claims against PAN & Consumer Number in the PM Surya Ghar national portal"
+  ]
+}
